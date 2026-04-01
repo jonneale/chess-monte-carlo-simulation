@@ -23,7 +23,7 @@ async function main() {
     console.log();
 
     // Run Multi-threaded
-    console.log('OPTIMIZED (multi-threaded)');
+    console.log('OPTIMISED (multi-threaded)');
     console.log('-'.repeat(70));
     const startMT = performance.now();
     await runMonteCarloMultiThreaded(testConfig, ITERATIONS);

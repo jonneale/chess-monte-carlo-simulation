@@ -33,7 +33,7 @@ interface PendingGame {
     drawProb: number;
 }
 
-class OptimizedEncounterTable {
+class OptimisedEncounterTable {
     private playerCount: number;
     private points: Float64Array;
     private ratings: Float64Array;
@@ -161,7 +161,7 @@ for (const player of config.players) {
     stats.set(player.fideId, 0);
 }
 
-const table = new OptimizedEncounterTable(config);
+const table = new OptimisedEncounterTable(config);
 
 for (let i = 0; i < iterations; i++) {
     const winnerId = table.simulateLeftRounds();
