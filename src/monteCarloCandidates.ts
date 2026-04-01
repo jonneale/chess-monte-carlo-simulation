@@ -6,7 +6,7 @@ const WHITE_POINTS_BY_OUTCOME = {
     '1/2-1/2': 0.5,
 };
 
-interface TournamentEncounterPlayer {
+export interface TournamentEncounterPlayer {
     fideId: number;
     name: string;
     rating: number;
@@ -15,13 +15,13 @@ interface InternalTournamentEncounterPlayer extends TournamentEncounterPlayer {
     points: number;
 }
 
-type Outcome = '1-0' | '0-1' | '1/2-1/2';
-interface EncounterGame {
+export type Outcome = '1-0' | '0-1' | '1/2-1/2';
+export interface EncounterGame {
     whiteFideId: number;
     blackFideId: number;
     result: Outcome;
 }
-interface TournamentEncounterConfig {
+export interface TournamentEncounterConfig {
     players: TournamentEncounterPlayer[];
     games: EncounterGame[];
 }
@@ -126,6 +126,25 @@ class EncounterTable {
     }
 }
 
+// Export for benchmarking - synchronous version without delays
+export function runMonteCarloOriginal(config: TournamentEncounterConfig, iterations: number) {
+    const stats = new Map<number, {
+        fideId: number;
+        wins: number;
+    }>();
+    for (const player of config.players) {
+        stats.set(player.fideId, { fideId: player.fideId, wins: 0 });
+    }
+
+    for (let i = 0; i < iterations; i += 1) {
+        const simulation = new EncounterTable(config);
+        const winnerId = simulation.simulateLeftRounds();
+        stats.get(winnerId)!.wins += 1;
+    }
+
+    return stats;
+}
+
 async function runMonteCarlo(config: TournamentEncounterConfig, iterations: number) {
     const stats = new Map<number, {
         fideId: number;
@@ -163,7 +182,7 @@ async function runMonteCarlo(config: TournamentEncounterConfig, iterations: numb
 
 const RUNS = 10_000;
 
-runMonteCarlo({
+export const testConfig: TournamentEncounterConfig = {
     players: [
         { "name": "Caruana, Fabiano", "fideId": 2020009, "rating": 2795 },
         { "name": "Giri, Anish", "fideId": 24116068, "rating": 2753 },
@@ -184,4 +203,9 @@ runMonteCarlo({
         { whiteFideId: 8603405, blackFideId: 25059530, result: "1/2-1/2" },
         { whiteFideId: 14205483, blackFideId: 24651516, result: "1/2-1/2" },
     ],
-}, RUNS);
+};
+
+// Only run if this is the main module (not imported)
+if (require.main === module) {
+    runMonteCarlo(testConfig, RUNS);
+}

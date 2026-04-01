@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "tsc --watch",
     "build": "tsc",
-    "simulation": "node dist/monteCarloCandidates.js"
+    "simulation": "node dist/monteCarloCandidates.js",
+    "simulation-optimised": "node dist/monteCarloMultiThreaded.js",
+    "benchmark": "node dist/benchmark.js"
   },
   "devDependencies": {
     "typescript": "^6.0.2",
